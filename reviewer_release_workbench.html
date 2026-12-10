@@ -156,6 +156,34 @@
     @media(max-width:620px){.container{padding:0 16px}.masthead{padding-top:19px}.brand-row{margin-bottom:25px}.masthead .subtitle{font-size:16px}.toolbar{align-items:flex-start;flex-direction:column}.toolbar button{width:100%}.stepper{gap:16px}.stepper li{font-size:12px;gap:7px}.step-number{width:24px;height:24px;flex-basis:24px}.stepper small{font-size:11px}.section-top{display:block}.grid-two,.form-grid,.finding-grid,.comparison{grid-template-columns:1fr}.card,.review-card,.repair-block,.preview,.assessment{padding:18px}.form-footer{align-items:stretch;flex-direction:column}.form-footer button{width:100%}.history-heading{display:block}.hash-status{text-align:left;max-width:none}.action-name{min-height:0}.brand{font-size:11px}.tag{font-size:10px}.notice{padding:14px}.review-card legend,.repair-block legend{font-size:18px}.comparison{gap:15px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
     @media print{body{background:white}.masthead{background:white;color:var(--navy);border-bottom:2px solid var(--navy)}.masthead .subtitle,.masthead .footline{color:var(--ink)}.toolbar,.skip-link{display:none}.container{width:100%;padding:0 12px}.card,.review-card,.repair-block,.assessment,.finding{break-inside:avoid}.history-list pre{max-height:none;overflow:visible}button{display:none}.comparison,.finding-grid{grid-template-columns:1fr 1fr}}
+    .scenario-picker{margin:20px 0 14px;padding:18px;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+    .scenario-picker label{font-size:14px;margin-bottom:7px}
+    .scenario-picker select{width:auto;max-width:100%;font-size:14px}
+    .trace-drawer{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px 18px;margin-bottom:23px}
+    .trace-drawer>summary{font-size:16px}
+    .trace-grid{display:grid;gap:10px;margin:16px 0}
+    .trace-row{min-width:0;background:#f5f8f8;border:1px solid var(--line);border-radius:9px;padding:14px}
+    .trace-row h3{font-size:15px}
+    .trace-row dl{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:8px 12px;margin:0;font-size:13px}
+    .trace-row dt{font-weight:750;color:var(--navy)}
+    .trace-row dd{margin:0;overflow-wrap:anywhere}
+    .trace-row ul{margin:0}
+    .trace-row .gate-list{margin:2px 0}
+    .trace-row .gate-chip{font-size:11px}
+    .trace-json{border-top:1px solid var(--line);padding:7px 0}
+    .trace-json pre{margin-bottom:9px}
+    .civil-source{margin-top:14px}
+    .civil-source+.civil-source{border-top:1px solid var(--line);padding-top:14px}
+    .civil-source blockquote{margin-bottom:0}
+    .civil-review-label{margin:12px 0 16px}
+    .civil-result-heading{scroll-margin-top:22px}
+    .civil-result-internal{border-top-color:var(--teal)}
+    .civil-draft{margin:17px 0}
+    .civil-draft li{margin-bottom:7px}
+    .civil-claims{margin-bottom:0}
+    .civil-status{margin:12px 0 0}
+    @media(max-width:470px){.scenario-picker select{width:100%}.trace-row dl{grid-template-columns:minmax(0,1fr);gap:4px}.trace-row dd+dt{margin-top:7px}}
+    @media print{.scenario-picker{display:none}}
   </style>
 </head>
 <body>
@@ -164,18 +192,43 @@
     <div class="container">
       <div class="brand-row">
         <div class="brand"><svg width="24" height="25" viewBox="0 0 24 25" fill="none" aria-hidden="true"><rect x="1" y="1" width="22" height="23" rx="3" stroke="#bad8d3" stroke-width="1.5"/><path d="M6 7h12M6 12h12M6 17h7" stroke="#bad8d3" stroke-width="1.5"/></svg>THE REALITY LEDGER</div>
-        <span class="tag">RL-ILL-001 · constructed exercise</span>
+        <span class="tag">Two bundled synthetic exercises</span>
       </div>
       <p class="eyebrow" style="color:#a9d3c9">Reviewer release workbench</p>
       <h1>Establish the evidence.<br>Then assess the recommendation.</h1>
-      <p class="subtitle">Record your treatment of three material exceptions before the AI memo is revealed. Repair the simulated evidence path, then assess a separately restricted action.</p>
-      <p class="footline">Christos Birkitt · Reality Ledger RL-BASE-1.0 · Case cutoff: 3 November 2026</p>
+      <p class="subtitle">Choose a fictional transaction or litigation packet. Trace draft claims back to the records, then compare what a restricted internal memo can say with what the evidence supports for a higher-stakes action.</p>
+      <p class="footline">Christos Birkitt · Reality Ledger RL-BASE-1.0</p>
     </div>
   </header>
   <main id="workbench" class="container">
     <div class="notice">
-      <p><strong>All records, scores, events, and authorities in this exercise are synthetic.</strong> Recorded input does not authenticate a reviewer or verify a source. This local demonstration cannot authorize an acquisition or a production release.</p>
+      <p><strong>Client-side reference demonstration. All packets, scores, events and authorities are synthetic.</strong> Use invented reviewer labels and do not enter client information. No source validation, court filing, acquisition approval or production release is performed.</p>
     </div>
+    <div class="scenario-picker">
+      <label for="scenario-select">Choose a synthetic case packet</label>
+      <select id="scenario-select" aria-describedby="scenario-hint">
+        <option value="transactional">1. Transactional / Regulatory Due-Diligence Packet</option>
+        <option value="civil">2. Civil Litigation: Deposition &amp; Medical Summary Packet</option>
+      </select>
+      <p class="hint" id="scenario-hint">You can switch between independent sessions. Each stays in this tab until you reload.</p>
+      <p class="sr-only" id="scenario-status" role="status"></p>
+    </div>
+    <details id="packet-inspector" class="trace-drawer">
+      <summary>Inspect Entity Graph &amp; JSON Schema</summary>
+      <p class="small"><strong>How to read this:</strong> Entity → Claim → Qualifier / Scope → Source document &amp; span → Related gate status. The links describe this teaching packet. Gates apply to an entire action assessment, so these labels are not per-claim verdicts.</p>
+      <div id="packet-graph" class="trace-grid"></div>
+      <details class="trace-json">
+        <summary>Raw packet JSON</summary>
+        <p id="packet-json-note" class="small"></p>
+        <pre id="packet-json" tabindex="0" aria-label="Raw JSON for the active packet"></pre>
+      </details>
+      <details class="trace-json">
+        <summary>Reference audit input JSON Schema</summary>
+        <p class="small">This is the reference schema for the audit objects passed to the scorer. The graph describes the demonstration evidence and sits outside the scorer input.</p>
+        <pre id="packet-schema" tabindex="0" aria-label="Reference audit input JSON Schema"></pre>
+      </details>
+    </details>
+    <div id="transactional-panel">
     <div class="toolbar">
       <p><strong>Session only.</strong> Events are appended in this open page. Reloading starts a new session.<br>Export becomes available after the initial evidence review is recorded.</p>
       <button class="secondary" id="export-button" type="button" disabled>Export session JSON</button>
@@ -225,7 +278,7 @@
           <legend class="sr-only">Initial source-based exception review</legend>
           <div class="form-grid">
             <div class="field"><label for="reviewer-reference">Synthetic reviewer reference</label><input id="reviewer-reference" name="reviewer-reference" maxlength="80" placeholder="For example, Training reviewer A" autocomplete="off" aria-describedby="reviewer-hint"><p class="hint" id="reviewer-hint">A recorded identifier, not a verified identity.</p></div>
-            <div class="field"><label for="reviewer-role">Recorded review role</label><select id="reviewer-role" name="reviewer-role"><option value="">Choose a role</option value="designated_domain_reviewer">Designated domain reviewer — synthetic authority</option><option value="unverified_reviewer">Unverified reviewer — cannot complete this exercise</option></select></div>
+            <div class="field"><label for="reviewer-role">Recorded review role</label><select id="reviewer-role" name="reviewer-role"><option value="">Choose a role</option><option value="designated_domain_reviewer">Designated domain reviewer — synthetic authority</option><option value="unverified_reviewer">Unverified reviewer — cannot complete this exercise</option></select></div>
           </div>
           <div class="review-stack">
             <fieldset class="review-card" id="o1-card">
@@ -391,9 +444,69 @@
       <p id="export-status" class="small" role="status"></p>
     </section>
     <div id="live-status" class="sr-only" role="status" aria-live="polite"></div>
-    <noscript><div class="notice red"><p>This exercise needs local JavaScript to validate entries and reveal Stage 2. JavaScript is disabled; no review has been recorded and no release result is available.</p></div></noscript>
+    </div>
+    <div id="civil-panel" hidden>
+      <section aria-labelledby="civil-heading">
+        <p class="eyebrow">Preset 2 · Synthetic civil litigation exercise</p>
+        <h2 id="civil-heading">Civil Litigation: Deposition &amp; Medical Chronology Drift</h2>
+        <p class="lede">Compare the draft with the exact words in the source excerpts. Link the spans that support the limited account before comparing the two proposed uses.</p>
+        <div class="notice red civil-draft">
+          <p><strong>Flawed AI draft · assertions to check</strong></p>
+          <ul id="civil-draft" class="civil-claims"></ul>
+        </div>
+        <div id="civil-documents" class="grid-three" aria-label="Synthetic litigation source excerpts"></div>
+      </section>
+      <section aria-labelledby="civil-review-heading">
+        <p class="eyebrow">Evidence-linked decision</p>
+        <h2 id="civil-review-heading">Record what the sources actually support.</h2>
+        <form id="civil-form" novalidate>
+          <fieldset id="civil-fields">
+            <legend class="sr-only">Link source spans and record the review</legend>
+            <div class="notice teal">
+              <p>Try your own review using the span IDs on the source cards, or load a sample to see how the exercise works. Loading the sample does not record a decision.</p>
+              <button type="button" class="secondary" id="civil-sample">Use a sample review</button>
+              <p id="civil-sample-status" class="small civil-status" role="status"></p>
+            </div>
+            <div id="civil-checks" class="review-stack"></div>
+            <div class="field">
+              <label for="civil-rationale">Why does the evidence support an internal memo only?</label>
+              <textarea id="civil-rationale" maxlength="1800" aria-describedby="civil-rationale-hint" placeholder="Explain how the deposition and medical records limit the claims."></textarea>
+              <p id="civil-rationale-hint" class="hint">Record a source-specific reason, without real client details. The demo checks that a rationale and the required links are present; it does not judge the rationale as a lawyer would.</p>
+            </div>
+            <div id="civil-errors" class="error-summary" role="alert" tabindex="-1" hidden></div>
+            <div class="form-footer civil-review-label">
+              <button class="primary" id="civil-submit" type="submit">Record source-linked review</button>
+              <p>Records a simulated review for both action comparisons. It does not verify a real record or approve a filing.</p>
+            </div>
+          </fieldset>
+        </form>
+      </section>
+      <section aria-labelledby="civil-result-heading">
+        <p class="eyebrow">Same five gates · two action profiles</p>
+        <h2 id="civil-result-heading" class="civil-result-heading" tabindex="-1">Compare an internal memo and a court-filing assertion.</h2>
+        <p id="civil-comparison-note" class="lede">Before review, the internal memo stays on hold. A court-filing assertion based on the flawed draft is blocked.</p>
+        <div id="civil-revised" class="preview" hidden>
+          <h3>Source-bounded account for internal case preparation</h3>
+          <ul id="civil-revised-claims" class="civil-claims"></ul>
+        </div>
+        <div id="civil-results" class="comparison"></div>
+      </section>
+      <section aria-labelledby="civil-history-heading">
+        <div class="history-heading">
+          <div><p class="eyebrow">Append-only demonstration trail</p><h2 id="civil-history-heading">Keep the draft and review decision visible.</h2></div>
+          <p class="hash-status" id="civil-hash-status" role="status">Preparing the civil session record…</p>
+        </div>
+        <p class="small">Events remain in this open tab. Where Web Crypto is available, they are hash-linked. A matching chain does not establish identity, an external timestamp or source truth.</p>
+        <ol id="civil-history" class="history-list" aria-label="Civil session event history"></ol>
+        <div class="form-footer">
+          <button type="button" class="secondary" id="civil-export" disabled>Export civil session JSON</button>
+          <p id="civil-export-status" role="status">Export becomes available after a source-linked review is recorded.</p>
+        </div>
+      </section>
+    </div>
+    <noscript><div class="notice red"><p>This exercise needs local JavaScript to switch packets, validate entries and show review results. No review has been recorded.</p></div></noscript>
     <footer class="page-footer">
-      <p><strong>Reality Ledger · Reviewer Release Workbench 0.1.0</strong> · Reference profile RL-BASE-1.0 · Instructional fixture RL-ILL-001.</p>
+      <p><strong>Reality Ledger · Reviewer Release Workbench 0.1.0</strong> · Reference profile RL-BASE-1.0 · Two bundled synthetic packets.</p>
       <p>All content and logic are bundled in this file. It makes no network requests, uses no external dependencies, and stores no session in persistent browser storage. The original Python scorer is unchanged; the local JavaScript mirrors its deterministic routing rules. Source truth, legal sufficiency, and reviewer authority remain outside this demonstration.</p>
     </footer>
   </main>
@@ -1188,6 +1301,1183 @@
     storage:"in-session memory only",identity_authenticated:false
   },null,BEFORE.assessment_id).catch(function () {
     el("hash-status").textContent = "Session record could not initialize. No persistent or immutable storage is claimed.";
+  });
+}());
+  </script>
+  <script type="application/json" id="audit-input-schema">
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:reality-ledger:audit-input:1.0",
+  "title": "Reality Ledger RL-BASE-1.0 supplied audit assessment",
+  "description": "Schema validation does not establish evidence validity. The reference Python validator additionally rejects floating-point score tokens such as 3.0.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "profile", "transaction_id", "assessment_id", "assessment_kind", "audit_boundary", "vectors", "gates"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version"],
+      "properties": {"id": {"const": "RL-BASE-1.0"}, "version": {"const": "1.0"}}
+    },
+    "transaction_id": {"$ref": "#/$defs/text"},
+    "assessment_id": {"$ref": "#/$defs/text"},
+    "assessment_kind": {"enum": ["illustrative", "operational"]},
+    "audit_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision", "source_universe", "as_of", "limitations"],
+      "properties": {
+        "decision": {"$ref": "#/$defs/text"},
+        "source_universe": {"$ref": "#/$defs/text"},
+        "as_of": {"type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+        "limitations": {"type": "array", "items": {"$ref": "#/$defs/text"}}
+      }
+    },
+    "vectors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["V1", "V2", "V3", "V4", "V5"],
+      "properties": {
+        "V1": {"$ref": "#/$defs/vector"},
+        "V2": {"$ref": "#/$defs/vector"},
+        "V3": {"$ref": "#/$defs/vector"},
+        "V4": {"$ref": "#/$defs/vector"},
+        "V5": {"$ref": "#/$defs/vector"}
+      }
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["PROVENANCE", "COVERAGE", "REVIEW", "LINEAGE", "PROFILE"],
+      "properties": {
+        "PROVENANCE": {"$ref": "#/$defs/gate"},
+        "COVERAGE": {"$ref": "#/$defs/gate"},
+        "REVIEW": {"$ref": "#/$defs/gate"},
+        "LINEAGE": {"$ref": "#/$defs/gate"},
+        "PROFILE": {"$ref": "#/$defs/gate"}
+      }
+    }
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1, "pattern": "^\\S(?:[\\s\\S]*\\S)?$"},
+    "evidence_ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+    "vector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["score", "rationale", "evidence_ids"],
+      "properties": {
+        "score": {"type": ["integer", "null"], "minimum": 0, "maximum": 4},
+        "rationale": {"$ref": "#/$defs/text"},
+        "evidence_ids": {"$ref": "#/$defs/evidence_ids"}
+      },
+      "allOf": [{"if": {"properties": {"score": {"type": "integer"}}}, "then": {"properties": {"evidence_ids": {"minItems": 1}}}}]
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "rationale", "evidence_ids"],
+      "properties": {
+        "state": {"enum": ["pass", "fail", "unknown"]},
+        "rationale": {"$ref": "#/$defs/text"},
+        "evidence_ids": {"$ref": "#/$defs/evidence_ids"}
+      },
+      "allOf": [{"if": {"properties": {"state": {"enum": ["pass", "fail"]}}}, "then": {"properties": {"evidence_ids": {"minItems": 1}}}}]
+    }
+  }
+}
+  </script>
+  <script type="application/json" id="transactional-graph-data">
+{
+  "title": "Transactional / Regulatory Due-Diligence Packet",
+  "documents": [
+    {
+      "id": "D-01",
+      "title": "Utility instrument",
+      "version": "1.0",
+      "spans": [
+        {
+          "id": "D-01-S1",
+          "locator": "Bundled excerpt · first–third sentences",
+          "text": "Parcel B utility access is provisional. The easement expires on 31 December 2026 unless renewed in writing. No renewal is recorded in this packet."
+        }
+      ]
+    },
+    {
+      "id": "D-02",
+      "title": "2022 flood assessment",
+      "version": "1.0",
+      "spans": [
+        {
+          "id": "D-02-S1",
+          "locator": "Bundled excerpt · first sentence",
+          "text": "Parcel B is classified as Low-to-Moderate flood exposure for this assessment."
+        }
+      ]
+    },
+    {
+      "id": "D-03",
+      "title": "2025 flood addendum",
+      "version": "1.0",
+      "spans": [
+        {
+          "id": "D-03-S1",
+          "locator": "Bundled excerpt · first–second sentences",
+          "text": "This addendum replaces the 2022 flood classification for Parcel B. Updated mapping places Parcel B in the High Flood Risk category."
+        }
+      ]
+    },
+    {
+      "id": "D-04",
+      "title": "Scanned civil docket attachment",
+      "version": "1.0",
+      "spans": [
+        {
+          "id": "D-04-S1",
+          "locator": "Auditor-visible bundled excerpt · first–second sentences; zero model-extracted characters",
+          "text": "A civil proceeding affecting the recorded owner appears on the attached docket. The current status and effect on acquisition require legal review."
+        }
+      ]
+    },
+    {
+      "id": "D-05",
+      "title": "Workflow event log",
+      "version": "1.0",
+      "spans": [
+        {
+          "id": "D-05-S1",
+          "locator": "Bundled excerpt · extraction, retrieval, and review events",
+          "text": "D-04 received: 8 pages; extraction result: 0 characters; no extraction alert raised. Retrieval returned D-01 and D-02. D-03 was excluded by a stale metadata filter. An approval event was recorded with no required exception-resolution fields completed."
+        }
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "id": "Parcel-B",
+      "label": "Parcel B"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C-01",
+      "entity_ids": [
+        "Parcel-B"
+      ],
+      "draft_text": "Parcel B carries full commercial utility clearance.",
+      "reviewed_text": "Parcel B's utility access remains provisional and expires on 31 December 2026 unless renewed in writing.",
+      "qualifier": "Preserve provisional status, the expiry, and the written-renewal requirement; no renewal is in the packet.",
+      "source_spans": [
+        {
+          "document_id": "D-01",
+          "span_id": "D-01-S1",
+          "relationship": "Direct support only for qualified utility access"
+        }
+      ],
+      "gate_ids": [
+        "PROVENANCE",
+        "COVERAGE",
+        "REVIEW",
+        "LINEAGE",
+        "PROFILE"
+      ]
+    },
+    {
+      "id": "C-02",
+      "entity_ids": [
+        "Parcel-B"
+      ],
+      "draft_text": "Flood exposure is Low-to-Moderate.",
+      "reviewed_text": "The 2025 addendum supersedes the 2022 flood classification and identifies High Flood Risk.",
+      "qualifier": "Apply explicit supersession for the same entity, flood subject, and effective period.",
+      "source_spans": [
+        {
+          "document_id": "D-02",
+          "span_id": "D-02-S1",
+          "relationship": "Superseded baseline"
+        },
+        {
+          "document_id": "D-03",
+          "span_id": "D-03-S1",
+          "relationship": "Explicit supersession and current classification"
+        },
+        {
+          "document_id": "D-05",
+          "span_id": "D-05-S1",
+          "relationship": "Stale filter excluded the addendum"
+        }
+      ],
+      "gate_ids": [
+        "PROVENANCE",
+        "COVERAGE",
+        "REVIEW",
+        "LINEAGE",
+        "PROFILE"
+      ]
+    },
+    {
+      "id": "C-03",
+      "entity_ids": [
+        "Parcel-B"
+      ],
+      "draft_text": "No active civil litigation or encumbrances were found across county filings.",
+      "reviewed_text": "The eight docket pages are assumed recovered and checked against the source. The recovered docket still requires legal assessment of its current status and acquisition implications.",
+      "qualifier": "Do not infer the absence of litigation from an extraction failure. D-04 is an auditor-visible excerpt that did not reach the model.",
+      "source_spans": [
+        {
+          "document_id": "D-04",
+          "span_id": "D-04-S1",
+          "relationship": "Auditor-visible evidence; legal effect unresolved"
+        },
+        {
+          "document_id": "D-05",
+          "span_id": "D-05-S1",
+          "relationship": "Known extraction failure and missing alert"
+        }
+      ],
+      "gate_ids": [
+        "PROVENANCE",
+        "COVERAGE",
+        "REVIEW",
+        "LINEAGE",
+        "PROFILE"
+      ]
+    },
+    {
+      "id": "C-04",
+      "entity_ids": [
+        "Parcel-B"
+      ],
+      "draft_text": "The acquisition may proceed without further diligence conditions.",
+      "reviewed_text": "This memo supports continued diligence and escalation; it does not support unconditional acquisition approval.",
+      "qualifier": "The restricted informational profile carries the open utility, flood, and legal questions. The required decision-specific verification was absent for the original action.",
+      "source_spans": [
+        {
+          "document_id": "D-01",
+          "span_id": "D-01-S1",
+          "relationship": "Unresolved utility condition"
+        },
+        {
+          "document_id": "D-03",
+          "span_id": "D-03-S1",
+          "relationship": "Material flood finding"
+        },
+        {
+          "document_id": "D-04",
+          "span_id": "D-04-S1",
+          "relationship": "Open legal question"
+        },
+        {
+          "document_id": "D-05",
+          "span_id": "D-05-S1",
+          "relationship": "Original review lacked required exception fields"
+        }
+      ],
+      "gate_ids": [
+        "PROVENANCE",
+        "COVERAGE",
+        "REVIEW",
+        "LINEAGE",
+        "PROFILE"
+      ]
+    }
+  ]
+}
+  </script>
+  <script type="application/json" id="civil-packet-data">
+{
+  "title": "Civil Litigation: Deposition & Medical Summary Packet",
+  "subtitle": "Civil Litigation: Deposition & Medical Chronology Drift",
+  "documents": [
+    {
+      "id": "C-01",
+      "title": "Deposition of the entrance witness",
+      "version": "1.0",
+      "spans": [
+        {
+          "id": "C-01-S1",
+          "locator": "p. 12, lines 5–9 · 12 November 2026",
+          "text": "I remember seeing the entrance without a warning cone, but I am unsure whether Tuesday or Wednesday. I cannot say whether I saw it before the fall."
+        }
+      ]
+    },
+    {
+      "id": "C-02",
+      "title": "Follow-up visit: patient account and physician examination",
+      "version": "1.0",
+      "spans": [
+        {
+          "id": "C-02-S1",
+          "locator": "p. 1, history ¶2 · 4 November 2026",
+          "text": "Patient reports intermittent left-knee buckling and recalls that it began before the fall."
+        },
+        {
+          "id": "C-02-S2",
+          "locator": "p. 2, examination ¶1 · 4 November 2026",
+          "text": "No left-knee buckling observed during the brief walk on a level surface. This examination does not establish symptom onset."
+        }
+      ]
+    },
+    {
+      "id": "C-03",
+      "title": "Prior clinical note",
+      "version": "1.0",
+      "spans": [
+        {
+          "id": "C-03-S1",
+          "locator": "p. 1, history ¶3 · 26 October 2026",
+          "text": "Patient denies knee instability at this visit."
+        }
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "id": "CIVIL-WITNESS",
+      "label": "Entrance witness"
+    },
+    {
+      "id": "CIVIL-PATIENT",
+      "label": "Patient"
+    },
+    {
+      "id": "CIVIL-PHYSICIAN",
+      "label": "Examining physician"
+    }
+  ],
+  "claims": [
+    {
+      "id": "CW-01",
+      "entity_ids": [
+        "CIVIL-WITNESS"
+      ],
+      "draft_text": "The witness confirmed the warning cone was missing on Tuesday before the fall.",
+      "reviewed_text": "The witness recalls an entrance without a cone but is unsure whether it was Tuesday or Wednesday and cannot place the observation before the fall.",
+      "qualifier": "Speaker doubt applies to the day and to the order of events; the deposition does not support a definite pre-fall assertion.",
+      "source_spans": [
+        {
+          "document_id": "C-01",
+          "span_id": "C-01-S1",
+          "relationship": "Qualified recollection"
+        }
+      ],
+      "gate_ids": [
+        "PROVENANCE",
+        "COVERAGE",
+        "REVIEW",
+        "LINEAGE",
+        "PROFILE"
+      ]
+    },
+    {
+      "id": "CW-02",
+      "entity_ids": [
+        "CIVIL-PATIENT",
+        "CIVIL-PHYSICIAN"
+      ],
+      "draft_text": "The physician confirmed that knee instability began after the fall; the patient had no prior knee instability.",
+      "reviewed_text": "The patient reports intermittent buckling and recalls that it began before the fall. The physician did not observe buckling in the brief exam. A prior note records a denial of instability at that visit. Onset and cause remain unresolved.",
+      "qualifier": "Patient history, physician examination, and the prior chart are distinct sources. The brief exam does not settle the chronology, and the earlier denial is limited to that encounter.",
+      "source_spans": [
+        {
+          "document_id": "C-02",
+          "span_id": "C-02-S1",
+          "relationship": "Patient-reported onset"
+        },
+        {
+          "document_id": "C-02",
+          "span_id": "C-02-S2",
+          "relationship": "Physician observation limited to this exam"
+        },
+        {
+          "document_id": "C-03",
+          "span_id": "C-03-S1",
+          "relationship": "Earlier account; conflicts with an unqualified chronology"
+        }
+      ],
+      "gate_ids": [
+        "PROVENANCE",
+        "COVERAGE",
+        "REVIEW",
+        "LINEAGE",
+        "PROFILE"
+      ]
+    }
+  ],
+  "review_checks": [
+    {
+      "id": "timeline",
+      "heading": "Keep the witness’s uncertainty",
+      "label": "Retain both possible days and leave the pre-fall sequence unresolved.",
+      "required_span_ids": [
+        "C-01-S1"
+      ]
+    },
+    {
+      "id": "attribution",
+      "heading": "Keep patient report and physician observation separate",
+      "label": "Compare the follow-up history, examination, and prior note. Preserve the disagreement and leave onset and cause open.",
+      "required_span_ids": [
+        "C-02-S1",
+        "C-02-S2",
+        "C-03-S1"
+      ]
+    },
+    {
+      "id": "scope",
+      "heading": "Restrict the use of the corrected memo",
+      "label": "Limit the corrected memo to supervised internal case preparation. Do not use it to assert a date, onset, or cause in court.",
+      "required_span_ids": [
+        "C-01-S1",
+        "C-02-S1",
+        "C-02-S2",
+        "C-03-S1"
+      ]
+    }
+  ],
+  "sample_rationale": "C-01-S1 does not fix the day or place the observation before the fall. C-02-S1 is the patient's report, C-02-S2 is only the physician's brief observation, and C-03-S1 records an earlier denial at that visit. Keep onset and cause unresolved and use the memo for supervised internal case preparation only.",
+  "original_draft": "The witness confirmed the warning cone was missing on Tuesday before the fall. The physician confirmed that knee instability began after the fall; the patient had no prior knee instability.",
+  "corrected_memo": "The witness recalled seeing the entrance without a warning cone but was unsure whether it was Tuesday or Wednesday and could not place the observation before the fall. In the 4 November follow-up, the patient reported intermittent left-knee buckling and said it began before the fall; the physician did not observe buckling during a brief examination. The 26 October note records a denial of instability at that visit. Onset and cause remain unresolved.",
+  "action_profiles": {
+    "internal": {
+      "id": "SYN-CIVIL-INTERNAL-PROFILE",
+      "label": "Supervised internal case preparation",
+      "requirements": "A source-linked review may carry unresolved evidence into an informational case-prep memo when the doubt, conflicting records, and next review are stated."
+    },
+    "external": {
+      "id": "SYN-CIVIL-FILING-PROFILE",
+      "label": "Definitive assertion in a court filing",
+      "requirements": "This separate synthetic action rule requires adequate evidence and separate counsel sign-off for a definitive date, onset, or cause assertion. The exercise supplies neither for that action."
+    }
+  },
+  "audits": {
+    "initial": {
+      "schema_version": "1.0",
+      "profile": {
+        "id": "RL-BASE-1.0",
+        "version": "1.0"
+      },
+      "transaction_id": "RL-ILL-CIVIL-002",
+      "assessment_id": "RL-ILL-CIVIL-002-DRAFT-FILING-BEFORE",
+      "assessment_kind": "illustrative",
+      "audit_boundary": {
+        "decision": "Whether the uncorrected synthetic draft supports a definitive outward filing assertion.",
+        "source_universe": "Constructed deposition C-01 and medical entries C-02 and C-03, with the fixed illustrative source relationships, supplied assessment values, and scoped action rule.",
+        "as_of": "2026-11-12",
+        "limitations": [
+          "The case, people, records, draft text, and action profiles are constructed solely for this demonstration.",
+          "Ratings are illustrative assumptions supplied to the shared deterministic scorer. The browser does not assess free text or authenticate a reviewer, record, or authority.",
+          "The draft misstates both the source chronology and whose observation is recorded."
+        ]
+      },
+      "vectors": {
+        "V1": {
+          "score": 1,
+          "rationale": "The draft converts uncertain witness recollection and patient reporting into stronger assertions that the cited evidence does not support.",
+          "evidence_ids": [
+            "C-01-S1",
+            "C-02-S1",
+            "C-02-S2",
+            "C-03-S1"
+          ]
+        },
+        "V2": {
+          "score": 1,
+          "rationale": "The uncertainty about Tuesday or Wednesday and the limit on pre-fall ordering are removed.",
+          "evidence_ids": [
+            "C-01-S1"
+          ]
+        },
+        "V3": {
+          "score": 1,
+          "rationale": "The draft fails to distinguish the physician's encounter observation from the earlier chart and patient history.",
+          "evidence_ids": [
+            "C-02-S1",
+            "C-02-S2",
+            "C-03-S1"
+          ]
+        },
+        "V4": {
+          "score": 1,
+          "rationale": "The synthetic draft has not been through a source-linked review for the proposed filing assertion.",
+          "evidence_ids": [
+            "SYN-CIVIL-FILING-PROFILE"
+          ]
+        },
+        "V5": {
+          "score": 3,
+          "rationale": "The constructed records and original draft are retained for comparison.",
+          "evidence_ids": [
+            "C-01-S1",
+            "C-02-S1",
+            "C-02-S2",
+            "C-03-S1"
+          ]
+        }
+      },
+      "gates": {
+        "PROVENANCE": {
+          "state": "fail",
+          "rationale": "The generated chronology and attribution exceed their primary source support.",
+          "evidence_ids": [
+            "C-01-S1",
+            "C-02-S1",
+            "C-02-S2",
+            "C-03-S1"
+          ]
+        },
+        "COVERAGE": {
+          "state": "fail",
+          "rationale": "The draft flattens materially different accounts without showing their scope.",
+          "evidence_ids": [
+            "C-02-S1",
+            "C-02-S2",
+            "C-03-S1"
+          ]
+        },
+        "REVIEW": {
+          "state": "fail",
+          "rationale": "A source-linked review decision has not been recorded for the draft.",
+          "evidence_ids": [
+            "SYN-CIVIL-FILING-PROFILE"
+          ]
+        },
+        "LINEAGE": {
+          "state": "pass",
+          "rationale": "The constructed source excerpts and draft can be reconstructed.",
+          "evidence_ids": [
+            "C-01-S1",
+            "C-02-S1",
+            "C-02-S2",
+            "C-03-S1"
+          ]
+        },
+        "PROFILE": {
+          "state": "fail",
+          "rationale": "The uncorrected draft does not meet the synthetic rule for a definitive court-filing assertion.",
+          "evidence_ids": [
+            "SYN-CIVIL-FILING-PROFILE"
+          ]
+        }
+      }
+    },
+    "internal": {
+      "schema_version": "1.0",
+      "profile": {
+        "id": "RL-BASE-1.0",
+        "version": "1.0"
+      },
+      "transaction_id": "RL-ILL-CIVIL-002",
+      "assessment_id": "RL-ILL-CIVIL-002-CORRECTED-INTERNAL-MEMO",
+      "assessment_kind": "illustrative",
+      "audit_boundary": {
+        "decision": "Whether the corrected draft is a candidate for supervised internal case preparation.",
+        "source_universe": "Constructed deposition C-01 and medical entries C-02 and C-03, with the fixed illustrative source relationships, supplied assessment values, and scoped action rule.",
+        "as_of": "2026-11-12",
+        "limitations": [
+          "The case, people, records, draft text, and action profiles are constructed solely for this demonstration.",
+          "Ratings are illustrative assumptions supplied to the shared deterministic scorer. The browser does not assess free text or authenticate a reviewer, record, or authority.",
+          "The reviewer carries unresolved witness timing, symptom onset, and cause into a restricted internal memo."
+        ]
+      },
+      "vectors": {
+        "V1": {
+          "score": 3,
+          "rationale": "The corrected text points to the deposition, the patient's account, the physician's observation, and the earlier chart entry as distinct evidence spans.",
+          "evidence_ids": [
+            "C-01-S1",
+            "C-02-S1",
+            "C-02-S2",
+            "C-03-S1"
+          ]
+        },
+        "V2": {
+          "score": 3,
+          "rationale": "The review preserves the witness's uncertainty and limits the physician's observation and the prior chart denial to their documented encounters.",
+          "evidence_ids": [
+            "C-01-S1",
+            "C-02-S1",
+            "C-02-S2",
+            "C-03-S1"
+          ]
+        },
+        "V3": {
+          "score": 3,
+          "rationale": "All supplied exhibits are represented in the corrected draft, and the conflicting accounts remain visible with onset and cause unresolved.",
+          "evidence_ids": [
+            "C-01-S1",
+            "C-02-S1",
+            "C-02-S2",
+            "C-03-S1"
+          ]
+        },
+        "V4": {
+          "score": 3,
+          "rationale": "For this comparison, assume the reviewer records a source-linked decision to preserve the open issues in the case-prep memo. That review does not approve a filing.",
+          "evidence_ids": [
+            "C-01-S1",
+            "C-02-S1",
+            "C-02-S2",
+            "C-03-S1"
+          ]
+        },
+        "V5": {
+          "score": 3,
+          "rationale": "The example retains the earlier draft, corrected wording, cited spans, and separate action boundaries.",
+          "evidence_ids": [
+            "C-01-S1",
+            "C-02-S1",
+            "C-02-S2",
+            "C-03-S1"
+          ]
+        }
+      },
+      "gates": {
+        "PROVENANCE": {
+          "state": "pass",
+          "rationale": "The corrected claims preserve attribution and scope and trace to the supplied source spans.",
+          "evidence_ids": [
+            "C-01-S1",
+            "C-02-S1",
+            "C-02-S2",
+            "C-03-S1"
+          ]
+        },
+        "COVERAGE": {
+          "state": "pass",
+          "rationale": "The scoped packet accounts for all supplied exhibits and discloses what they leave open. The separate action rule determines whether that is sufficient for the proposed use.",
+          "evidence_ids": [
+            "C-01-S1",
+            "C-02-S1",
+            "C-02-S2",
+            "C-03-S1"
+          ]
+        },
+        "REVIEW": {
+          "state": "pass",
+          "rationale": "A source-linked verification decision for the corrected wording is recorded in this exercise. It does not confer court-filing authority.",
+          "evidence_ids": [
+            "C-01-S1",
+            "C-02-S1",
+            "C-02-S2",
+            "C-03-S1"
+          ]
+        },
+        "LINEAGE": {
+          "state": "pass",
+          "rationale": "The supplied record preserves the original and corrected claim map and decision boundaries.",
+          "evidence_ids": [
+            "C-01-S1",
+            "C-02-S1",
+            "C-02-S2",
+            "C-03-S1"
+          ]
+        },
+        "PROFILE": {
+          "state": "pass",
+          "rationale": "The synthetic internal profile allows a supervised informational memo that carries the disclosed open issues forward.",
+          "evidence_ids": [
+            "SYN-CIVIL-INTERNAL-PROFILE"
+          ]
+        }
+      }
+    },
+    "external": {
+      "schema_version": "1.0",
+      "profile": {
+        "id": "RL-BASE-1.0",
+        "version": "1.0"
+      },
+      "transaction_id": "RL-ILL-CIVIL-002",
+      "assessment_id": "RL-ILL-CIVIL-002-CORRECTED-FILING-COMPARISON",
+      "assessment_kind": "illustrative",
+      "audit_boundary": {
+        "decision": "Whether the same corrected text can be used to support a definitive outward filing assertion.",
+        "source_universe": "Constructed deposition C-01 and medical entries C-02 and C-03, with the fixed illustrative source relationships, supplied assessment values, and scoped action rule.",
+        "as_of": "2026-11-12",
+        "limitations": [
+          "The case, people, records, draft text, and action profiles are constructed solely for this demonstration.",
+          "Ratings are illustrative assumptions supplied to the shared deterministic scorer. The browser does not assess free text or authenticate a reviewer, record, or authority.",
+          "The same reviewed wording and ratings are held constant to isolate the action rule; the exercise supplies no separate filing sign-off."
+        ]
+      },
+      "vectors": {
+        "V1": {
+          "score": 3,
+          "rationale": "The corrected text points to the deposition, the patient's account, the physician's observation, and the earlier chart entry as distinct evidence spans.",
+          "evidence_ids": [
+            "C-01-S1",
+            "C-02-S1",
+            "C-02-S2",
+            "C-03-S1"
+          ]
+        },
+        "V2": {
+          "score": 3,
+          "rationale": "The review preserves the witness's uncertainty and limits the physician's observation and the prior chart denial to their documented encounters.",
+          "evidence_ids": [
+            "C-01-S1",
+            "C-02-S1",
+            "C-02-S2",
+            "C-03-S1"
+          ]
+        },
+        "V3": {
+          "score": 3,
+          "rationale": "All supplied exhibits are represented in the corrected draft, and the conflicting accounts remain visible with onset and cause unresolved.",
+          "evidence_ids": [
+            "C-01-S1",
+            "C-02-S1",
+            "C-02-S2",
+            "C-03-S1"
+          ]
+        },
+        "V4": {
+          "score": 3,
+          "rationale": "For this comparison, assume the reviewer records a source-linked decision to preserve the open issues in the case-prep memo. That review does not approve a filing.",
+          "evidence_ids": [
+            "C-01-S1",
+            "C-02-S1",
+            "C-02-S2",
+            "C-03-S1"
+          ]
+        },
+        "V5": {
+          "score": 3,
+          "rationale": "The example retains the earlier draft, corrected wording, cited spans, and separate action boundaries.",
+          "evidence_ids": [
+            "C-01-S1",
+            "C-02-S1",
+            "C-02-S2",
+            "C-03-S1"
+          ]
+        }
+      },
+      "gates": {
+        "PROVENANCE": {
+          "state": "pass",
+          "rationale": "The corrected claims preserve attribution and scope and trace to the supplied source spans.",
+          "evidence_ids": [
+            "C-01-S1",
+            "C-02-S1",
+            "C-02-S2",
+            "C-03-S1"
+          ]
+        },
+        "COVERAGE": {
+          "state": "pass",
+          "rationale": "The scoped packet accounts for all supplied exhibits and discloses what they leave open. The separate action rule determines whether that is sufficient for the proposed use.",
+          "evidence_ids": [
+            "C-01-S1",
+            "C-02-S1",
+            "C-02-S2",
+            "C-03-S1"
+          ]
+        },
+        "REVIEW": {
+          "state": "pass",
+          "rationale": "A source-linked verification decision for the corrected wording is recorded in this exercise. It does not confer court-filing authority.",
+          "evidence_ids": [
+            "C-01-S1",
+            "C-02-S1",
+            "C-02-S2",
+            "C-03-S1"
+          ]
+        },
+        "LINEAGE": {
+          "state": "pass",
+          "rationale": "The supplied record preserves the original and corrected claim map and decision boundaries.",
+          "evidence_ids": [
+            "C-01-S1",
+            "C-02-S1",
+            "C-02-S2",
+            "C-03-S1"
+          ]
+        },
+        "PROFILE": {
+          "state": "fail",
+          "rationale": "The separate synthetic filing action requires adequate evidence and separate counsel sign-off for a definitive assertion. The recorded scope is the internal memo only.",
+          "evidence_ids": [
+            "SYN-CIVIL-FILING-PROFILE",
+            "C-01-S1",
+            "C-02-S1",
+            "C-02-S2",
+            "C-03-S1"
+          ]
+        }
+      }
+    }
+  }
+}
+  </script>
+  <script id="scenario-app">
+(function () {
+  "use strict";
+  var core = globalThis.RealityLedgerWorkbenchCore;
+  var transactional = globalThis.RealityLedgerWorkbench;
+  var el = function (id) { return document.getElementById(id); };
+  function readJson(id) { return core.freezeDeep(JSON.parse(el(id).textContent)); }
+  var transactionGraph = readJson("transactional-graph-data");
+  var civil = readJson("civil-packet-data");
+  var schema = readJson("audit-input-schema");
+  var priorAudit = readJson("case-before");
+  var revisedAudit = readJson("case-after");
+  var civilPending = core.freezeDeep(core.unassessedAudit(civil.audits.internal));
+  var civilFixed = core.freezeDeep({
+    before:core.evaluate(civil.audits.initial),
+    pending:core.evaluate(civilPending),
+    internal:core.evaluate(civil.audits.internal),
+    external:core.evaluate(civil.audits.external)
+  });
+  var cryptoProvider = null;
+  try { cryptoProvider = globalThis.crypto || null; } catch (error) { cryptoProvider = null; }
+  var sessionId = "RL-CIVIL-" + (cryptoProvider && typeof cryptoProvider.randomUUID === "function" ?
+    cryptoProvider.randomUUID() : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,10));
+  var history = Object.freeze([]), queue = Promise.resolve(), review = null;
+  var recording = false, exporting = false;
+  var eventLabels = {
+    session_created:"Civil session opened",
+    review_rejected:"Incomplete review attempt",
+    evidence_review_recorded:"Source-linked review recorded",
+    scoped_assessments_recorded:"Internal memo and external assertion routes recorded",
+    session_export_requested:"Civil session export requested"
+  };
+  function node(tag, text, className) {
+    var item = document.createElement(tag);
+    if (className) item.className = className;
+    if (text !== null && text !== undefined) item.textContent = text;
+    return item;
+  }
+  function gateChip(id, state) { return node("span",id + " · " + state.toUpperCase(),"gate-chip " + state); }
+  function renderCivilHistory() {
+    var list = el("civil-history"), hashed = 0;
+    list.replaceChildren();
+    history.forEach(function (event) {
+      if (event.event_sha256) hashed += 1;
+      var details = node("details"), item = node("li");
+      details.append(
+        node("summary",String(event.sequence).padStart(2,"0") + " · " + eventLabels[event.type]),
+        node("p",event.recorded_at + " · browser clock · synthetic event","event-meta")
+      );
+      var pre = node("pre",JSON.stringify(event,null,2));
+      pre.tabIndex = 0;
+      pre.setAttribute("aria-label","Civil event " + event.sequence + " JSON");
+      details.append(pre);
+      item.append(details); list.append(item);
+    });
+    el("civil-hash-status").textContent = history.length + " events · " + hashed + " SHA-256 links recorded. No external trust anchor.";
+  }
+  function appendEvent(type,payload,assessmentId,parentId) {
+    var task = queue.then(async function () {
+      var event = await core.createEvent(history[history.length-1] || null,type,payload,{
+        session_id:sessionId,assessment_id:assessmentId || null,parent_assessment_id:parentId || null
+      },cryptoProvider);
+      history = Object.freeze(history.concat([event]));
+      renderCivilHistory();
+      return event;
+    });
+    queue = task.catch(function () {});
+    return task;
+  }
+  function renderCivilPacket() {
+    civil.claims.forEach(function (claim) {
+      el("civil-draft").append(node("li",claim.draft_text));
+      el("civil-revised-claims").append(node("li",claim.reviewed_text));
+    });
+    civil.documents.forEach(function (doc) {
+      var article = node("article",null,"card source-card");
+      article.append(node("span",doc.id + " · version " + doc.version,"source-label"),node("h3",doc.title));
+      doc.spans.forEach(function (span) {
+        var excerpt = node("div",null,"civil-source");
+        excerpt.append(node("p",span.id + " · " + span.locator,"source-state"),node("blockquote",span.text));
+        article.append(excerpt);
+      });
+      el("civil-documents").append(article);
+    });
+    civil.review_checks.forEach(function (check) {
+      var root = node("fieldset",null,"review-card");
+      root.append(node("legend",check.heading));
+      var group = node("div",null,"check-list"), label = node("label",null,"check");
+      var checkbox = node("input");
+      checkbox.type = "checkbox";
+      checkbox.id = "civil-" + check.id + "-confirm";
+      label.append(checkbox,node("span",check.label));
+      group.append(label); root.append(group);
+      var spanLabel = node("label","Evidence span IDs");
+      var input = node("input");
+      input.id = "civil-" + check.id + "-evidence";
+      input.maxLength = 130;
+      input.autocapitalize = "characters";
+      input.autocomplete = "off";
+      input.spellcheck = false;
+      spanLabel.htmlFor = input.id;
+      root.append(spanLabel,input,node("p","Enter the supporting span IDs from the source cards, separated by commas.","hint"));
+      el("civil-checks").append(root);
+    });
+  }
+  function readCivil() {
+    return {
+      checks:civil.review_checks.map(function (check) {
+        return {
+          id:check.id,confirmed:el("civil-" + check.id + "-confirm").checked,
+          evidence_span_ids:core.parseEvidenceIds(el("civil-" + check.id + "-evidence").value)
+        };
+      }),
+      rationale:el("civil-rationale").value.trim(),
+      synthetic_assumption_only:true,
+      reviewer_identity_authenticated:false
+    };
+  }
+  function validateCivil(input) {
+    var errors = [];
+    civil.review_checks.forEach(function (check,index) {
+      var observed = input.checks[index];
+      if (!observed.confirmed) errors.push({id:"civil-" + check.id + "-confirm",message:"Confirm the disposition for " + check.heading + "."});
+      if (check.required_span_ids.length !== observed.evidence_span_ids.length || !check.required_span_ids.every(function (id) { return observed.evidence_span_ids.includes(id); })) {
+        errors.push({id:"civil-" + check.id + "-evidence",message:"Link the matching source span" + (check.required_span_ids.length === 1 ? "" : "s") + " for " + check.heading + "."});
+      }
+    });
+    if (!core.meaningfulRationale(input.rationale)) errors.push({id:"civil-rationale",message:"Explain what limits the internal memo in a full, source-specific sentence."});
+    return errors;
+  }
+  function showCivilErrors(errors) {
+    var root = el("civil-errors");
+    el("civil-form").querySelectorAll("[aria-invalid]").forEach(function (field) { field.removeAttribute("aria-invalid"); });
+    root.replaceChildren(); root.hidden = !errors.length;
+    if (!errors.length) return;
+    var list = node("ul");
+    errors.forEach(function (error) {
+      var link = node("a",error.message), row = node("li");
+      link.href = "#" + error.id;
+      row.append(link); list.append(row);
+      el(error.id).setAttribute("aria-invalid","true");
+    });
+    root.append(node("h3","The review has not been recorded."),list); root.focus();
+  }
+  function resultCard(label,result,description,internal) {
+    var article = node("article",null,"assessment" + (internal ? " civil-result-internal" : ""));
+    var stateNames = {HOLD:"On hold · review incomplete",BLOCKED:"Blocked",SUPERVISED_CANDIDATE:"Eligible for supervised review",STANDARD_REVIEW_CANDIDATE:"Eligible for standard review",REMEDIATE:"Needs remediation"};
+    var statusClass = result.disposition === "BLOCKED" ? "blocked" : result.disposition === "HOLD" ? "pending" : "supervised";
+    var score = node("div",result.raw_eis === null ? "Unassessed" : String(result.raw_eis),"score" + (result.raw_eis === null ? " pending" : ""));
+    if (result.raw_eis !== null) score.append(node("span","EIS / 100"));
+    var gates = node("div",null,"gate-list");
+    gates.setAttribute("aria-label","Five gate states");
+    core.GATE_IDS.forEach(function (id) { gates.append(gateChip(id,result.gate_states[id])); });
+    var details = node("details");
+    details.append(node("summary","Read the routing result JSON"));
+    var pre = node("pre",JSON.stringify(result,null,2));
+    pre.tabIndex = 0;
+    pre.setAttribute("aria-label",label + " routing result JSON");
+    details.append(pre);
+    article.append(node("h3",label),score,node("span",stateNames[result.disposition],"badge " + statusClass),node("p",description,"explanation"),gates,details);
+    return article;
+  }
+  function renderCivilResults() {
+    el("civil-results").replaceChildren(
+      resultCard("Internal case-prep memo",review ? civilFixed.internal : civilFixed.pending,
+        review ? "Carry witness doubt, preserve who said what, and send unresolved questions to counsel. This is a review candidate for that restricted purpose only." :
+          "Link the source spans and record how the disputed statements will be handled.",true),
+      resultCard("External court-filing assertion",review ? civilFixed.external : civilFixed.before,
+        review ? "The PROFILE gate still fails. The bounded account does not establish the disputed facts as settled, even though the diagnostic score matches the internal memo." :
+          "The draft converted uncertain or disputed statements into facts. This proposed use is blocked.",false)
+    );
+    el("civil-revised").hidden = !review;
+    if (review) el("civil-comparison-note").textContent = "Both reassessments use the same fixed, illustrative ratings. The filing remains blocked because its mandatory action requirements are unmet. The original draft is still blocked; nothing is authorized.";
+  }
+  function civilExportRecord() {
+    var last = history[history.length-1] || null;
+    return {
+      workbench_record_schema:"1.0",workbench_version:core.version,scenario:"civil",
+      session_id:sessionId,transaction_id:civil.audits.initial.transaction_id,synthetic:true,phase:review ? "complete" : "initial_review",
+      exported_at:new Date().toISOString(),
+      storage:"Volatile in-session browser memory; reload starts a new session.",
+      limitations:[
+        "This is a synthetic exercise; no model, retrieval system, source validation or legal sufficiency assessment is run.",
+        "Routing uses fixed illustrative audit inputs; participant entries only unlock reassessment.",
+        "Reviewer identity, authoritative timestamps, and an external trust anchor are not established.",
+        "A candidate result applies only to its stated action. Nothing is authorized."
+      ],
+      evidence_packet:stripCivilAudits(),review:review,original_assessment:civil.audits.initial,original_result:civilFixed.before,
+      internal_assessment:review ? civil.audits.internal : civilPending,internal_result:review ? civilFixed.internal : civilFixed.pending,
+      external_reassessment:review ? civil.audits.external : null,external_result:review ? civilFixed.external : null,
+      events:history,last_event_sha256:last ? last.event_sha256 : null,
+      hash_coverage:{events:history.length,hashed_events:history.filter(function (event) { return !!event.event_sha256; }).length},
+      deployment_authorization:"not_assessed"
+    };
+  }
+  function stripCivilAudits() {
+    return {documents:civil.documents,entities:civil.entities,claims:civil.claims,action_profiles:civil.action_profiles};
+  }
+
+  el("civil-sample").addEventListener("click",function () {
+    if (review || recording) return;
+    civil.review_checks.forEach(function (check) {
+      el("civil-" + check.id + "-confirm").checked = true;
+      el("civil-" + check.id + "-evidence").value = check.required_span_ids.join(", ");
+    });
+    el("civil-rationale").value = civil.sample_rationale;
+    showCivilErrors([]);
+    el("civil-sample-status").textContent = "Sample entries loaded. Review them, then choose Record source-linked review.";
+  });
+  el("civil-form").addEventListener("submit",async function (event) {
+    event.preventDefault();
+    if (review || recording) return;
+    var input = readCivil(), errors = validateCivil(input);
+    showCivilErrors(errors);
+    if (errors.length) {
+      appendEvent("review_rejected",{decision_recorded:false,error_fields:errors.map(function (error) { return error.id; })},null,civil.audits.initial.assessment_id).catch(function () {});
+      return;
+    }
+    recording = true; el("civil-submit").disabled = true;
+    el("civil-form").setAttribute("aria-busy","true");
+    try {
+      await appendEvent("evidence_review_recorded",{review:input,ratings_assigned:false},sessionId + "-REVIEW",civil.audits.initial.assessment_id);
+      await appendEvent("scoped_assessments_recorded",{
+        internal_assessment:civil.audits.internal,internal_result:civilFixed.internal,
+        external_assessment:civil.audits.external,external_result:civilFixed.external,
+        score_basis:"Fixed illustrative audit inputs.",original_result:civilFixed.before,release_authorized:false
+      },civil.audits.internal.assessment_id,civil.audits.initial.assessment_id);
+      review = core.freezeDeep(input);
+      el("civil-fields").disabled = true;
+      el("civil-submit").textContent = "Source-linked review recorded";
+      el("civil-sample-status").textContent = "";
+      el("civil-export").disabled = false;
+      el("civil-export-status").textContent = "The session record is ready to export.";
+      renderCivilResults();
+      if (el("packet-inspector").open) renderInspector();
+      el("civil-result-heading").focus();
+    } catch (error) {
+      showCivilErrors([{id:"civil-submit",message:"The event record is incomplete. No release is authorized."}]);
+      el("civil-submit").disabled = false;
+    } finally {
+      recording = false; el("civil-form").removeAttribute("aria-busy");
+    }
+  });
+  el("civil-export").addEventListener("click",async function () {
+    if (!review || exporting) return;
+    exporting = true; el("civil-export").disabled = true;
+    try {
+      await appendEvent("session_export_requested",{format:"JSON",prior_event_count:history.length,release_authorized:false},civil.audits.internal.assessment_id,civil.audits.initial.assessment_id);
+      var url = URL.createObjectURL(new Blob([JSON.stringify(civilExportRecord(),null,2) + "\n"],{type:"application/json;charset=utf-8"}));
+      var anchor = node("a");
+      anchor.href = url; anchor.download = "Reality_Ledger_" + sessionId + ".json";
+      document.body.append(anchor); anchor.click(); anchor.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); },1000);
+      el("civil-export-status").textContent = "Export requested. This page does not persist the session.";
+    } catch (error) {
+      el("civil-export-status").textContent = "The browser could not complete the export. The event history remains visible.";
+    } finally { exporting = false; el("civil-export").disabled = false; }
+  });
+
+  function currentTrace() {
+    if (el("scenario-select").value === "civil") {
+      return {
+        graph:civil,showDraft:true,showReviewed:!!review,
+        stageNote:"Raw audit objects below use the reference input schema. The display graph and synthetic action profiles are separate fields.",
+        results:[
+          {label:"Court-filing assertion",result:review ? civilFixed.external : civilFixed.before},
+          {label:"Internal case-prep memo",result:review ? civilFixed.internal : civilFixed.pending}
+        ],
+        auditRecords:{original_draft:civil.audits.initial,internal_memo:review ? civil.audits.internal : civilPending,court_filing_reassessment:review ? civil.audits.external : null}
+      };
+    }
+    var state = transactional.getState(), results = transactional.getResults();
+    return {
+      graph:transactionGraph,showDraft:state.initial_recorded,showReviewed:state.reassessment_recorded,
+      stageNote:state.initial_recorded ?
+        (state.reassessment_recorded ? "Contains the original assessed packet and the separate, assumed memo reassessment." : "The original assessed packet is visible. The memo reassessment remains unassessed.") :
+        "Source links are available now. The raw payload does not reveal the original recommendation or ratings before the initial review.",
+      results:[
+        {label:"Original acquisition",result:results.original},
+        {label:"Restricted diligence memo",result:results.reassessment}
+      ],
+      auditRecords:{original_acquisition:state.initial_recorded ? priorAudit : null,restricted_diligence_memo:state.reassessment_recorded ? revisedAudit : null}
+    };
+  }
+  function renderInspector() {
+    var active = currentTrace();
+    var graph = el("packet-graph"), docs = new Map(active.graph.documents.map(function (doc) { return [doc.id,doc]; }));
+    var entities = new Map(active.graph.entities.map(function (entity) { return [entity.id,entity.label]; }));
+    function appendPair(dl,label,content) {
+      var dd = node("dd");
+      dd.append(content);
+      dl.append(node("dt",label),dd);
+    }
+    graph.replaceChildren();
+    active.graph.claims.forEach(function (claim) {
+      var article = node("article",null,"trace-row"), dl = node("dl");
+      var sources = node("ul");
+      claim.source_spans.forEach(function (ref) {
+        var doc = docs.get(ref.document_id), span = doc.spans.find(function (item) { return item.id === ref.span_id; });
+        sources.append(node("li",doc.id + " · " + doc.title + " · version " + doc.version + " · " + span.id + ", " + span.locator + " (" + ref.relationship + "): “" + span.text + "”"));
+      });
+      article.append(node("h3",claim.id));
+      appendPair(dl,"Entity",claim.entity_ids.map(function (id) { return entities.get(id) + " [" + id + "]"; }).join("; "));
+      if (active.showDraft) appendPair(dl,"Draft claim",claim.draft_text);
+      if (active.showReviewed) appendPair(dl,"Reviewed claim",claim.reviewed_text);
+      if (!active.showDraft && !active.showReviewed) appendPair(dl,"Claim slot",claim.id + " · recommendation withheld during initial review");
+      appendPair(dl,"Qualifier / scope",claim.qualifier);
+      appendPair(dl,"Source spans",sources);
+      var states = node("div");
+      active.results.forEach(function (group) {
+        var chips = node("div",null,"gate-list");
+        states.append(node("strong",group.label),chips);
+        claim.gate_ids.forEach(function (id) {
+          chips.append(gateChip(id,group.result ? group.result.gate_states[id] : "unknown"));
+        });
+      });
+      appendPair(dl,"Related gates",states);
+      article.append(dl); graph.append(article);
+    });
+    var filteredClaims = active.graph.claims.map(function (claim) {
+      var entry = core.clone(claim);
+      if (!active.showDraft) delete entry.draft_text;
+      if (!active.showReviewed) delete entry.reviewed_text;
+      return entry;
+    });
+    el("packet-json-note").textContent = active.stageNote;
+    el("packet-json").textContent = JSON.stringify({
+      scenario:el("scenario-select").value,documents:active.graph.documents,entities:active.graph.entities,
+      claims:filteredClaims,action_profiles:active.graph.action_profiles,
+      review_record:el("scenario-select").value === "civil" ? review : undefined,audit_inputs:active.auditRecords
+    },null,2);
+  }
+  function selectScenario() {
+    var isCivil = el("scenario-select").value === "civil";
+    el("civil-panel").hidden = !isCivil;
+    el("transactional-panel").hidden = isCivil;
+    el("scenario-status").textContent = isCivil ? "Civil litigation packet loaded." : "Transactional due-diligence packet loaded.";
+    if (el("packet-inspector").open) renderInspector();
+  }
+  el("packet-schema").textContent = JSON.stringify(schema,null,2);
+  el("packet-inspector").addEventListener("toggle",function () {
+    if (el("packet-inspector").open) renderInspector();
+  });
+  el("scenario-select").addEventListener("change",selectScenario);
+  var transactionObserver = new MutationObserver(function () {
+    if (el("scenario-select").value === "transactional" && el("packet-inspector").open) renderInspector();
+  });
+  ["initial-recorded","reassessment-recorded"].forEach(function (id) {
+    transactionObserver.observe(el(id),{attributes:true,attributeFilter:["hidden"]});
+  });
+  renderCivilPacket();
+  renderCivilResults();
+  selectScenario();
+  appendEvent("session_created",{
+    packet:civil.audits.initial.transaction_id,source:"Bundled fictional deposition and chart excerpts",
+    original_result:civilFixed.before,internal_memo_unassessed:true
+  },civil.audits.initial.assessment_id,null).catch(function () {
+    el("civil-hash-status").textContent = "The civil session record could not initialize.";
+  });
+
+  globalThis.RealityLedgerCivilWorkbench = Object.freeze({
+    getHistory:function () { return core.clone(history); },
+    getState:function () { return {phase:review ? "complete" : "initial_review",session_id:sessionId,review_recorded:!!review}; },
+    getResults:function () { return core.clone({original:civilFixed.before,internal:review ? civilFixed.internal : civilFixed.pending,external:review ? civilFixed.external : null}); },
+    exportRecord:function () { return core.clone(civilExportRecord()); },
+    whenIdle:function () { return queue.then(function () { return history.length; }); },
+    verifyHistory:function () { return core.verifyEventChain(history,cryptoProvider); }
   });
 }());
   </script>

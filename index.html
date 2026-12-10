@@ -6,18 +6,18 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#080808">
   <title>Christos Birkitt | AI Workflow &amp; Governance Consultant | Legal AI Systems Builder</title>
-  <meta name="description" content="AI workflow consulting and legal AI systems built around JSON Schema, entity-to-source-span mapping, source verification, and human review.">
+  <meta name="description" content="AI workflow consulting and legal AI systems that help teams check what a draft says against the source records before acting on it.">
   <meta name="author" content="Christos Birkitt">
   <link rel="canonical" href="https://christosbirkitt.com/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Christos Birkitt | AI Workflow &amp; Governance Consultant | Legal AI Systems Builder">
-  <meta property="og:description" content="AI workflow consulting and legal AI systems built around JSON Schema, entity-to-source-span mapping, source verification, and human review.">
+  <meta property="og:description" content="AI workflow consulting and legal AI systems that help teams check what a draft says against the source records before acting on it.">
   <meta property="og:url" content="https://christosbirkitt.com/">
   <meta property="og:site_name" content="Christos Birkitt">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Christos Birkitt | AI Workflow &amp; Governance Consultant | Legal AI Systems Builder">
-  <meta name="twitter:description" content="AI workflow consulting and legal AI systems built around JSON Schema, entity-to-source-span mapping, source verification, and human review.">
+  <meta name="twitter:description" content="AI workflow consulting and legal AI systems that help teams check what a draft says against the source records before acting on it.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23080808'/%3E%3Cpath d='m14 20 12 12-12 12m20 0h16' fill='none' stroke='%23c0e6ce' stroke-width='5'/%3E%3C/svg%3E">
   <style>
     /* Self-contained: system fonts and inline CSS; optional video dialog, no build step. */
@@ -345,6 +345,31 @@
       .evidence-gate { padding: 1rem; }
       .evidence-gate .pilot-metrics { grid-template-columns: 1fr; }
     }
+
+    .hero .role { margin-top: .6rem; }
+    .executive-translation { max-width: 940px; margin-top: 1.2rem; padding: .95rem 1.1rem; border-left: 2px solid var(--accent); background: var(--panel); }
+    .executive-translation h2 { margin-bottom: .45rem; color: var(--accent); font-size: .78rem; }
+    .executive-translation p { font-size: .98rem; }
+    .bridge-grid, .guided-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; padding: 0; list-style: none; }
+    .bridge-grid > li, .guided-steps > li { min-width: 0; padding: 1rem; border: 1px solid var(--line); background: var(--panel); }
+    .bridge-grid .eyebrow { margin-bottom: .45rem; color: var(--accent); }
+    .bridge-grid h3 { min-height: 2.5em; margin-bottom: .6rem; font-size: 1.04rem; line-height: 1.25; }
+    .bridge-grid li p:not(.eyebrow), .guided-steps li { color: var(--muted); font-size: .9rem; }
+    .field-perspective { margin-top: 1.1rem; padding: 1rem 1.2rem; border-left: 2px solid var(--accent); background: var(--panel); }
+    .field-perspective h3 { margin-bottom: .6rem; font-size: 1.13rem; }
+    .field-perspective p { max-width: 110ch; color: var(--muted); font-size: .92rem; }
+    .guided-walkthrough { margin-bottom: 1rem; }
+    .guided-walkthrough h3 { margin-bottom: .65rem; font-size: 1.08rem; }
+    .guided-steps li strong { display: block; margin-bottom: .25rem; }
+    .workbench-alternate { display: flex; align-items: baseline; gap: .4rem 1.3rem; flex-wrap: wrap; margin-block: .75rem; }
+    .workbench-frame { display: block; width: 100%; height: clamp(28rem, 72vh, 52rem); min-width: 0; border: 1px solid var(--line); border-radius: .45rem; background: #f3f5f4; }
+    .reference-confidentiality { padding-block: 1.05rem .2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
+    .reference-confidentiality strong { display: block; margin-bottom: .2rem; }
+    @media (max-width: 820px) {
+      .bridge-grid, .guided-steps { grid-template-columns: 1fr; gap: .6rem; }
+      .bridge-grid h3 { min-height: 0; }
+    }
+    @media print { .workbench-frame { display: none; } }
   </style>
 </head>
 <body id="top">
@@ -355,6 +380,7 @@
       <nav class="main-nav" aria-label="Primary navigation">
         <a href="#delivery-log">Experience</a>
         <a href="#before-after">Reality Ledger</a>
+        <a href="#release-workbench">Workbench</a>
         <a href="#human-judgment">Human Judgment</a>
       </nav>
     </div>
@@ -364,6 +390,12 @@
     <section class="hero" aria-labelledby="name">
       <p class="eyebrow">Legal technology / Document workflows / Human review</p>
       <h1 id="name">Christos Birkitt</h1>
+      <p class="role">AI Workflow &amp; Governance Consultant | Legal AI Systems Builder</p>
+      <p class="hero-lead">An AI draft can get the names and dates right while quietly turning an unsure witness into a certain one, relying on a report that was replaced, or making two conflicting records sound as if they agree. I build review workflows that catch those changes before a lawyer or business leader acts on them.</p>
+      <aside class="executive-translation" aria-labelledby="executive-translation-title">
+        <h2 class="eyebrow" id="executive-translation-title">30-Second Executive Translation</h2>
+        <p>From case preparation to business diligence, I design workflows that link each important claim to the exact passage behind it. Reviewers can see what the records support, where they disagree, and what still needs a human decision. That lets teams move useful work forward without treating a fluent draft as reliable evidence.</p>
+      </aside>
       <ul class="credentials" aria-label="Education, appointments, experience, and credential tracks">
         <li>New York Metro Area</li>
         <li>M.A. NYU (3.96 GPA)</li>
@@ -373,13 +405,8 @@
         <li>NJ Superior Court Civil Division</li>
         <li class="in-progress">PSPO I &amp; IAPP AIGP Tracks — In Progress</li>
       </ul>
-      <p class="role">AI Workflow &amp; Governance Consultant | Legal AI Systems Builder</p>
-      <p class="hero-lead">I help businesses, nonprofits, and legal teams improve document and data workflows through <strong>AI automation, source verification, and human review.</strong> My work combines civil litigation case work since 2023 with hands-on development in Python, SQL, and JavaScript.</p>
-      <p class="hero-lead">The two-stage LLM and source-verification controls I developed for my own case preparation led me to build <strong>Reality Ledger (RL-BASE-1.0)</strong>. In 2026, I formalized a broader AI workflow and verification practice alongside my ongoing civil litigation work.</p>
-
       <aside class="operational-proof" aria-label="Reality Ledger implementation and evaluation">
-        <p><strong>Reality Ledger includes a Python inspection engine and an HTML/JavaScript review workbench.</strong> My technical work uses <strong>JSON Schema</strong> and <strong>entity-to-source-span mapping</strong> to connect structured claims and entities to supporting source spans for human review. Implementation checks cover 166 automated tests and 3,378 JS-to-Python routing parity checks.</p>
-        <p>The project includes a controlled 16-case synthetic benchmark and a completed exploratory review of 10 AI summaries across five public civil opinions. <a href="#before-after">Explore the software, examples, and evaluation findings.</a></p>
+        <p><strong>Reality Ledger (RL-BASE-1.0)</strong> is the reference implementation: a Python inspection engine and an HTML/JavaScript review workbench. The controlled 16-case synthetic benchmark is separate from the completed exploratory review of 10 AI summaries across five public civil opinions. <a href="#before-after">See the evidence and what it measures.</a></p>
       </aside>
 
       <div class="routes" aria-label="Choose your starting point">
@@ -396,10 +423,9 @@
           <h2 id="protocol-route"><a href="#before-after">The Reality Ledger Protocol &amp; Completed Legal Pilot <span class="file-type">RL-5P-v0.2</span> <span aria-hidden="true">↘</span></a></h2>
           <div class="route-links">
             <a class="text-link" href="#before-after">Inspect before &amp; after</a>
-            <a class="text-link" href="./reviewer_release_workbench.html" target="_blank" rel="noopener">Interactive Release Workbench <span class="file-type">HTML ↗</span></a>
+            <a class="text-link" href="#release-workbench">Try the interactive workbench <span aria-hidden="true">↘</span></a>
             <a class="text-link" href="./Reality_Ledger_Method_v1_0.pdf" target="_blank" rel="noopener">Method <span class="file-type">PDF ↓</span></a>
             <a class="text-link" href="./Reality_Ledger_Trial_Record_v0_2.json" download>Record <span class="file-type">JSON ↓</span></a>
-            <a class="text-link" href="./Reality_Ledger_Completed_Legal_Pilot_Worksheet.docx" download>Pilot <span class="file-type">DOCX ↓</span></a>
           </div>
         </section>
       </div>
@@ -422,7 +448,7 @@
             <span class="command-kicker">Evidence</span>
             <span>Inspect Completed 5-Passage Pilot</span>
             <div class="command-pair">
-              <a href="./Reality_Ledger_Completed_Legal_Pilot_Worksheet.docx" download>Worksheet <span class="file-type">DOCX ↓</span></a>
+              <a href="#legal-pilot">Findings <span aria-hidden="true">↘</span></a>
               <a href="./Reality_Ledger_Trial_Record_v0_2.json" download>Record <span class="file-type">JSON ↓</span></a>
             </div>
           </div>
@@ -434,12 +460,43 @@
       </nav>
     </section>
 
+    <section class="module" id="domain-engineering" aria-labelledby="bridge-title">
+      <div class="module-heading">
+        <p class="module-index">METHOD / FROM INTAKE TO SIGN-OFF</p>
+        <div>
+          <h2 class="section-title" id="bridge-title">How I Bridge Domain Practice &amp; Engineering</h2>
+          <p class="section-deck">Start with the work people do. Build around the evidence they need. Test what can safely proceed.</p>
+        </div>
+      </div>
+      <ol class="bridge-grid" role="list">
+        <li>
+          <p class="eyebrow">01 / Practitioner Layer</p>
+          <h3>Workflow Decomposition</h3>
+          <p>Map legal intake, motion preparation, medical and deposition synthesis, M&amp;A and diligence packets, and financial reconciliations. Identify where automation could save hours and where accuracy, explainability, privilege, confidentiality, and counsel’s FRCP Rule 11 inquiry must guide the workflow.</p>
+        </li>
+        <li>
+          <p class="eyebrow">02 / Data &amp; NLP Layer</p>
+          <h3>Structured Prompts, Retrieval &amp; Entity Graphs</h3>
+          <p>Replace one-shot summaries with two-stage few-shot prompts and stepwise (chain-of-thought-style) extraction instructions. Use retrieval-augmented generation (RAG) to ground drafts, JSON Schema to validate records, and relational graphs to link entities to claims and source spans. Preserve speakers, dates, qualifiers, and conflicting records.</p>
+        </li>
+        <li>
+          <p class="eyebrow">03 / Iteration &amp; Adoption Layer</p>
+          <h3>Scripted Evaluation &amp; Release Gates</h3>
+          <p>Iterate at the command line and in browser workbenches. RL-BASE-1.0 uses deterministic rubrics, backed by 166 automated tests and 3,378 JS-to-Python parity checks. Reviewers can inspect failed checks and unresolved questions before sign-off.</p>
+        </li>
+      </ol>
+      <aside class="field-perspective" aria-labelledby="field-perspective-title">
+        <h3 id="field-perspective-title">Field Perspective: Where Legal &amp; Enterprise AI Is Heading</h3>
+        <p>Early generative AI made fluent drafting and basic retrieval practical. Today those workflows span frontier models, tools such as <a href="https://www.harvey.ai/platform">Harvey</a>, <a href="https://legora.com/">Legora</a>, <a href="https://www.lexisnexis.com/en-int/products/lexis-plus-protege">LexisNexis’s Lexis+ with Protégé</a>, and <a href="https://www.thomsonreuters.com/en-us/help/cocounsel/legal/get-started.html">Thomson Reuters’ CoCounsel</a>, and custom internal pipelines. In my view, sustained adoption depends on what happens after retrieval: keep every material claim tied to the people or entities involved, the conditions that limit it, and the exact passage in the primary record. When evidence is ambiguous or contested, a named reviewer should decide what can be shared internally and what must wait before a filing or consequential approval.</p>
+      </aside>
+    </section>
+
     <section class="module" id="delivery-log" aria-labelledby="delivery-title">
       <div class="module-heading">
         <p class="module-index">EXPERIENCE</p>
         <div>
           <h2 class="section-title" id="delivery-title">AI &amp; Civil Litigation Consulting</h2>
-          <p class="section-deck">Civil litigation work since 2023, with a broader AI workflow and verification practice formalized in 2026. Earlier experience spans nonprofit technology, federal operations, and international program administration.</p>
+          <p class="section-deck">I translate between practicing attorneys, operational leaders, and engineering/data-science teams. I have 3+ years supporting civil litigation intake, motion preparation, evidentiary record organization, and voluminous medical and deposition summaries. I progressively built Python, SQL, JavaScript, and JSON Schema extraction and verification pipelines to detect and reduce factual and attribution drift. I expanded those controls into Reality Ledger (christosbirkitt.com) and formalized a broader advisory practice in 2026 alongside ongoing case-workflow support for trial counsel.</p>
         </div>
       </div>
       <ol class="delivery-list">
@@ -447,8 +504,8 @@
           <div class="delivery-meta"><span class="sector">Independent consulting</span><span>2026–Present</span></div>
           <div class="delivery-content">
             <h3>Christos Birkitt Consulting &amp; Reality Ledger</h3>
-            <p class="delivery-role">AI Workflow &amp; Governance Consultant · christosbirkitt.com</p>
-            <p>In 2026, I formalized my broader AI workflow and verification practice after turning controls developed in my civil litigation work into Reality Ledger (RL-BASE-1.0). I advise businesses, nonprofits, and legal teams on document automation, source verification, and human review. This work includes Forma FGC’s 2026 AI and Data Ethics Governance Policy. I work in Python, SQL, and JavaScript, and built Reality Ledger’s Python inspection engine and HTML/JavaScript workbench to trace generated claims to source evidence and make unresolved issues visible to reviewers.</p>
+            <p class="delivery-role">Principal AI Workflow &amp; Governance Consultant | Legal AI Systems Builder</p>
+            <p>I advise businesses, nonprofits, and legal teams on document automation, source verification, and human review. I built Reality Ledger’s Python inspection engine and HTML/JavaScript workbench to trace generated claims to source evidence and make unresolved issues visible to reviewers. This work includes Forma FGC’s 2026 AI and Data Ethics Governance Policy.</p>
           </div>
           <div class="delivery-private-proof">
             <a class="text-link" href="./Reality_Ledger_Clean_Room_Litigation_Twin.pdf" download>View litigation workflow example <span class="file-type">PDF ↓</span></a>
@@ -459,18 +516,16 @@
           <div class="delivery-content">
             <h3>Civil Litigation Law Practice</h3>
             <p class="delivery-role">Civil Litigation &amp; Case Workflow Specialist</p>
-            <p>I support trial counsel with substantive civil litigation intake, motion preparation, evidentiary record organization, case memoranda, and medical and deposition synthesis. I progressively developed and continue to use two-stage LLM extraction and source-verification controls within my own case-preparation workflows to identify dropped qualifications, cross-record disputes, and attribution drift before delivering work for attorney review. These workflow changes <strong>reduced attorney verification rework by approximately 35% across sampled review packets</strong> and informed the development of Reality Ledger.</p>
-          </div>
-          <div class="delivery-private-proof">
-            <p class="micro">Active client work is confidential. References are available at the final or post-offer stage with client consent.</p>
+            <p>I support trial counsel with civil litigation intake, motion preparation, evidentiary record organization, case memoranda, and medical and deposition synthesis. I introduced two-stage prompts and a verification checklist to surface dropped qualifications, cross-record disputes, and attribution drift before attorney review. The result was a <strong>~35% reduction in attorney verification rework across sampled review packets</strong>; those controls informed Reality Ledger. <a href="#reference-confidentiality">Reference confidentiality</a></p>
           </div>
         </li>
         <li class="delivery-item">
-          <div class="delivery-meta"><span class="sector">Nonprofit / Data</span><span>2017–2023</span><span>Governance Policy Advisory: 2026</span></div>
+          <div class="delivery-meta"><span class="sector">Nonprofit / Data</span><span>2017–2023</span><span>AI &amp; Data Governance Consultant, 2026</span></div>
           <div class="delivery-content">
-            <h3>Forma FGC (NFP)</h3>
+            <h3>Forma FGC NFP</h3>
             <p class="delivery-role">Project Manager &amp; Data / Technology Consultant</p>
-            <p>Designed and maintained SQL and Python workflows that organized geospatial and organizational data into structured geodatabases, and managed website technology operations. Created U.S. population maps and contributed to FGM briefings involving FBI and DHS participants, addressing legal and reporting barriers, family pressures around disclosure, open-source intelligence (OSINT), and safeguards for sensitive information. Authored Forma FGC’s institutional <strong>AI and Data Ethics Governance Policy</strong> using NIST AI RMF 1.0 and ISO/IEC 42001 as alignment references.</p>
+            <p>Designed and maintained SQL and Python workflows for U.S. geospatial population mapping and structured organizational data, and managed website technology operations. Contributed alongside Forma's Executive Director to FGM briefings involving FBI and DHS participants on reporting barriers and safeguards for sensitive information. Authored Forma FGC’s institutional <strong>AI and Data Ethics Governance Policy</strong>, aligned to NIST AI RMF 1.0 and ISO/IEC 42001.</p>
+            <a class="text-link" href="https://formafgc.org/christos-birkitt">Forma FGC profile <span aria-hidden="true">↗</span></a>
           </div>
         </li>
         <li class="delivery-item">
@@ -482,27 +537,27 @@
           </div>
         </li>
         <li class="delivery-item">
-          <div class="delivery-meta"><span class="sector">Higher education</span><span>New York / Athens</span></div>
-          <div class="delivery-content">
-            <h3>New York University</h3>
-            <p class="delivery-role">A.S. Onassis Program in Hellenic Studies &amp; NYU in Athens — Program Administrator</p>
-            <p>Redesigned administrative and student-intake workflows and managed budgets, vendor negotiations, and cross-border operations across New York and Athens to meet <strong>enrollment targets that increased by 100 percent</strong>.</p>
-          </div>
-        </li>
-        <li class="delivery-item">
           <div class="delivery-meta"><span class="sector">Property / Digital ops</span><span>2016–2018</span></div>
           <div class="delivery-content">
-            <h3>Anderson Group Associates / Century 21</h3>
+            <h3>Anderson Group Associates and Century 21</h3>
             <p class="delivery-role">Property &amp; Digital Operations Manager / Licensed Realtor</p>
             <p>Managed commercial and residential transaction workflows, quantitative market valuations, client databases, and <strong>contract coordination alongside legal counsel</strong>.</p>
           </div>
         </li>
         <li class="delivery-item">
-          <div class="delivery-meta"><span class="sector">Courts / Civil litigation</span><span>2015</span></div>
+          <div class="delivery-meta"><span class="sector">Courts / Civil litigation</span></div>
           <div class="delivery-content">
             <h3>N.J. Superior Court, Hudson County Civil Division</h3>
             <p class="delivery-role">Judicial Intern — Chambers of Hon. Mary K. Costello</p>
             <p>Reviewed, organized, and summarized <strong>civil litigation motions, evidentiary records, and legal memoranda</strong> to support judicial rulings.</p>
+          </div>
+        </li>
+        <li class="delivery-item">
+          <div class="delivery-meta"><span class="sector">Higher education</span><span>New York / Athens</span></div>
+          <div class="delivery-content">
+            <h3>New York University</h3>
+            <p class="delivery-role">A.S. Onassis Program in Hellenic Studies &amp; NYU in Athens — Program Administrator</p>
+            <p>Redesigned administrative and student-intake workflows and managed budgets, vendor negotiations, and cross-border operations across New York and Athens to meet <strong>enrollment targets that increased by 100 percent</strong>.</p>
           </div>
         </li>
       </ol>
@@ -570,9 +625,9 @@
             <div class="readout" aria-label="Post-repair evaluation result">
               <p class="score">EIS <strong>75.0</strong></p>
               <p class="status status-supervised">DISPOSITION: SUPERVISED CANDIDATE</p>
-              <p class="micro">Scorer &amp; workbench verification: 3,378 deterministic JS-to-Python routing parity checks + 166 unit tests (139 Python, 27 JS). Controlled 16-packet synthetic benchmark (RL-BENCH-0.1): 8/8 fault recall (0/8 false positives) vs. 3/8 for retrieved-context-only Baseline A and 0/8 withheld for mean-only Baseline B.</p>
+              <p class="micro">Scorer &amp; workbench verification: 166 automated tests (139 Python, 27 JavaScript) and 3,378 JS-to-Python parity checks. Controlled 16-packet synthetic benchmark (RL-BENCH-0.1): 8/8 fault recall (0/8 false positives) vs. 3/8 for retrieved-context-only Baseline A and 0/8 withheld for mean-only Baseline B.</p>
             </div>
-            <div class="legal-case">
+            <div class="legal-case" id="legal-pilot">
               <p class="case-label"><strong>RL-5P-v0.2 / Completed exploratory legal pilot</strong>Manual evaluation / 5 passages / 10 AI summaries</p>
               <p>Evaluated neutral and counter-framed summaries across five public civil opinions: <strong>Langford, Mendez, Thaqi, Cruz, and Pickens</strong>. Guardrailed prompts preserved uncertainty while manual review caught drift beyond binary checks.</p>
               <dl class="pilot-metrics">
@@ -602,7 +657,7 @@
         <a class="text-link" href="/Reality_Ledger_Evidence_Gate_Pilot.pdf" target="_blank" rel="noopener">Read Evidence-Gate Pilot (PDF)</a>
         <a class="text-link evidence-memo-download" href="/Week_One_Deployment_Memo.pdf" target="_blank" rel="noopener">Download 2-Page Week-One Deployment Memo PDF ↓</a>
       </article>
-      <p class="evidence-boundary">The system repair is an illustrative demonstration; the intake sequence is constructed; the five-passage legal pilot is a completed manual evaluation. Scorer &amp; workbench verification: 3,378 deterministic JS-to-Python routing parity checks + 166 unit tests (139 Python, 27 JS). Controlled 16-packet synthetic benchmark (RL-BENCH-0.1): 8/8 fault recall (0/8 false positives) vs. 3/8 for retrieved-context-only Baseline A and 0/8 withheld for mean-only Baseline B. These controlled synthetic software results are separate from the pilot’s 10 manually evaluated legal summaries; post-adjudication routing uses supplied synthetic ratings.</p>
+      <p class="evidence-boundary">The system repair is an illustrative demonstration; the intake sequence is constructed; the five-passage legal pilot is a completed manual evaluation. Scorer &amp; workbench verification: 166 automated tests (139 Python, 27 JavaScript) and 3,378 JS-to-Python parity checks. Controlled 16-packet synthetic benchmark (RL-BENCH-0.1): 8/8 fault recall (0/8 false positives) vs. 3/8 for retrieved-context-only Baseline A and 0/8 withheld for mean-only Baseline B. These controlled synthetic software results are separate from the pilot’s 10 manually evaluated legal summaries; post-adjudication routing uses supplied synthetic ratings.</p>
 
       <aside class="executive-takeaways" aria-labelledby="takeaway-title">
         <h3 class="eyebrow" id="takeaway-title">Executive takeaway / Auditable velocity</h3>
@@ -613,14 +668,36 @@
         </div>
       </aside>
       <nav class="artifact-line" aria-label="Reality Ledger evidence downloads">
-        <a class="text-link" href="./reviewer_release_workbench.html" target="_blank" rel="noopener">Interactive Release Workbench <span class="file-type">HTML ↗</span></a>
+        <a class="text-link" href="#release-workbench">Interactive Release Workbench <span aria-hidden="true">↘</span></a>
         <button class="walkthrough-trigger" id="open-walkthrough" type="button" aria-haspopup="dialog" aria-controls="walkthrough-dialog" hidden><span aria-hidden="true">▶ </span>Watch the walkthrough</button>
         <a class="text-link" href="./Reality_Ledger_Executive_Brief_v1_0.pdf" target="_blank" rel="noopener">Executive brief <span class="file-type">PDF ↓</span></a>
         <a class="text-link" href="./Reality_Ledger_Method_v1_0.pdf" target="_blank" rel="noopener">Protocol / Method v1.0 <span class="file-type">PDF ↓</span></a>
-        <a class="text-link" href="./Reality_Ledger_Completed_Legal_Pilot_Worksheet.docx" download>Completed pilot worksheet <span class="file-type">DOCX ↓</span></a>
         <a class="text-link" href="./Reality_Ledger_Trial_Record_v0_2.json" download>Trial record v0.2 <span class="file-type">JSON ↓</span></a>
         <a class="text-link" href="#working-manuscript">Companion theory &amp; working paper <span aria-hidden="true">↘</span></a>
       </nav>
+    </section>
+
+    <section class="module" id="release-workbench" aria-labelledby="release-workbench-title">
+      <div class="module-heading">
+        <p class="module-index">INTERACTIVE DEMO</p>
+        <div>
+          <h2 class="section-title" id="release-workbench-title">Reviewer Release Workbench</h2>
+          <p class="section-deck">This reference demonstration runs in your browser using bundled synthetic packets and supplied example ratings. It makes no model calls, verifies no real records, and cannot authorize a filing, transaction, or production release.</p>
+        </div>
+      </div>
+      <div class="guided-walkthrough" aria-labelledby="guided-walkthrough-title">
+        <h3 id="guided-walkthrough-title">30-Second Guided Walkthrough</h3>
+        <ol class="guided-steps" role="list">
+          <li><strong>1. Pick a sample packet.</strong> Choose a transaction or civil litigation scenario from the preset menu.</li>
+          <li><strong>2. Compare the records.</strong> Look for dropped conditions, replaced reports, missing text, or a witness whose doubt disappears.</li>
+          <li><strong>3. See what can proceed.</strong> In Preset 2, choose “Use a sample review,” then “Record source-linked review.” The same five required checks can send an internal memo to supervised review while keeping a filing blocked.</li>
+        </ol>
+      </div>
+      <div class="workbench-alternate">
+        <a class="text-link" href="./reviewer_release_workbench.html" target="_blank" rel="noopener">Open workbench in a new tab <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="#human-judgment">Skip to governance <span aria-hidden="true">↓</span></a>
+      </div>
+      <iframe class="workbench-frame" id="workbench-frame" src="./reviewer_release_workbench.html" title="Reality Ledger Reviewer Release Workbench — synthetic practice packets" loading="lazy"></iframe>
     </section>
 
     <section class="module" id="human-judgment" aria-labelledby="judgment-title">
@@ -750,7 +827,7 @@
             <span class="command-kicker">Evidence</span>
             <span>Inspect Completed 5-Passage Pilot</span>
             <div class="command-pair">
-              <a href="./Reality_Ledger_Completed_Legal_Pilot_Worksheet.docx" download>Worksheet <span class="file-type">DOCX ↓</span></a>
+              <a href="#legal-pilot">Findings <span aria-hidden="true">↘</span></a>
               <a href="./Reality_Ledger_Trial_Record_v0_2.json" download>Record <span class="file-type">JSON ↓</span></a>
             </div>
           </div>
@@ -771,10 +848,44 @@
     <video id="walkthrough-video" controls playsinline preload="none" aria-label="Reality Ledger walkthrough video">Your browser does not support embedded video.</video>
     <p class="micro"><a href="./voiceover.txt" target="_blank" rel="noopener">Read the narration draft (text)</a></p>
   </dialog>
-  <footer class="wrap footer-meta">
-    <p>© 2026 Christos Birkitt / AI Workflow &amp; Governance Consulting</p>
-    <a href="#top">Back to top ↑</a>
+  <footer class="wrap">
+    <p class="reference-confidentiality" id="reference-confidentiality"><strong>Reference Confidentiality</strong>Active client work is confidential. References are available at the final or post-offer stage with client consent.</p>
+    <div class="footer-meta">
+      <p>© 2026 Christos Birkitt / AI Workflow &amp; Governance Consulting</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
   </footer>
+  <script>
+    (() => {
+      const frame = document.getElementById('workbench-frame');
+      if (!frame || typeof ResizeObserver !== 'function') return;
+      let observer;
+      function fitWorkbench() {
+        observer?.disconnect();
+        try {
+          const doc = frame.contentDocument;
+          const main = doc?.getElementById('workbench');
+          const view = doc?.defaultView;
+          if (!main || !view) return;
+          const header = doc.querySelector('header');
+          const resize = () => {
+            // Measure the content, not the viewport's scroll height, so the frame can shrink too.
+            const height = Math.ceil(main.getBoundingClientRect().bottom + view.scrollY) + 2;
+            if (height > 2 && frame.style.height !== height + 'px') frame.style.height = height + 'px';
+          };
+          observer = new ResizeObserver(resize);
+          observer.observe(main);
+          if (header) observer.observe(header);
+          resize();
+        } catch {
+          // A standalone link and a scrollable frame remain available if content cannot be measured.
+          frame.style.removeProperty('height');
+        }
+      }
+      frame.addEventListener('load', fitWorkbench);
+      fitWorkbench();
+    })();
+  </script>
   <script>
     // Set this single switch to true only after the real recording is supplied.
     const REALITY_LEDGER_WALKTHROUGH_ENABLED = false;
