@@ -1,0 +1,7 @@
+*.docx
+*.doc
+.DS_Store
+Preview*
+*.diff
+__pycache__/
+*.pyc
