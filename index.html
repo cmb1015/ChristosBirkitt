@@ -9,16 +9,45 @@
   <meta name="description" content="AI workflow consulting and legal AI systems that help teams check what a draft says against the source records before acting on it.">
   <meta name="author" content="Christos Birkitt">
   <link rel="canonical" href="https://christosbirkitt.com/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Christos Birkitt | AI Workflow &amp; Governance Consultant | Legal AI Systems Builder">
   <meta property="og:description" content="AI workflow consulting and legal AI systems that help teams check what a draft says against the source records before acting on it.">
   <meta property="og:url" content="https://christosbirkitt.com/">
   <meta property="og:site_name" content="Christos Birkitt">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://christosbirkitt.com/assets/og-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Christos Birkitt — AI Workflow &amp; Governance Consultant | Legal AI Systems Builder — Reality Ledger (RL-BASE-1.0)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://christosbirkitt.com/assets/og-card.png">
+  <meta name="twitter:image:alt" content="Christos Birkitt — AI Workflow &amp; Governance Consultant | Legal AI Systems Builder — Reality Ledger (RL-BASE-1.0)">
   <meta name="twitter:title" content="Christos Birkitt | AI Workflow &amp; Governance Consultant | Legal AI Systems Builder">
   <meta name="twitter:description" content="AI workflow consulting and legal AI systems that help teams check what a draft says against the source records before acting on it.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23080808'/%3E%3Cpath d='m14 20 12 12-12 12m20 0h16' fill='none' stroke='%23c0e6ce' stroke-width='5'/%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Christos Birkitt",
+    "alternateName": "Chris Birkitt",
+    "jobTitle": "AI Workflow & Governance Consultant | Legal AI Systems Builder",
+    "url": "https://christosbirkitt.com/",
+    "image": "https://christosbirkitt.com/assets/christos-birkitt.jpg",
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "New York University"
+    },
+    "sameAs": [
+      "https://www.formafgc.org/christos-birkitt",
+      "https://github.com/cmb1015",
+      "https://substack.com/@christosbirkitt",
+      "https://christosbirkitt.substack.com"
+    ]
+  }
+  </script>
   <style>
     /* Self-contained: system fonts and inline CSS; optional video dialog, no build step. */
     :root {
@@ -370,7 +399,36 @@
       .bridge-grid h3 { min-height: 0; }
     }
     @media print { .workbench-frame { display: none; } }
+    .hero-identity {
+      display: grid;
+      grid-template-columns: 104px minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(1.1rem, 2.4vw, 2rem);
+    }
+    .hero-portrait {
+      display: block;
+      width: 104px;
+      height: 104px;
+      object-fit: cover;
+      object-position: center 18%;
+      border: 1px solid var(--line);
+      border-color: color-mix(in srgb, var(--line) 70%, #64748b);
+      border-radius: 14px;
+      box-shadow: 0 5px 14px rgb(0 0 0 / .3);
+    }
+    @media (max-width: 700px) {
+      .hero-identity { grid-template-columns: 84px minmax(0, 1fr); gap: .85rem; }
+      .hero-portrait { width: 84px; height: 84px; align-self: start; }
+      .hero-identity h1 { font-size: clamp(1.8rem, 7.5vw, 2.75rem); }
+      .hero-identity .role { margin-top: .4rem; font-size: clamp(1rem, 4.6vw, 1.37rem); }
+    }
+    @media (max-width: 360px) {
+      .hero-identity { gap: .7rem; }
+      .hero-identity h1 { font-size: 1.72rem; }
+    }
+    @media print { .hero-portrait { box-shadow: none; } }
   </style>
+  <meta name="google-site-verification" content="I6pXNDr75C3WalS7UvOppJ2ULuTkuUgYYeHd1YdRFy4">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -389,8 +447,13 @@
   <main id="main" class="wrap">
     <section class="hero" aria-labelledby="name">
       <p class="eyebrow">Legal technology / Document workflows / Human review</p>
-      <h1 id="name">Christos Birkitt</h1>
-      <p class="role">AI Workflow &amp; Governance Consultant | Legal AI Systems Builder</p>
+      <div class="hero-identity">
+        <img class="hero-portrait" src="/assets/christos-birkitt.jpg" width="104" height="104" loading="eager" decoding="async" alt="Christos Birkitt — AI Workflow &amp; Governance Consultant">
+        <div>
+          <h1 id="name">Christos Birkitt</h1>
+          <p class="role">AI Workflow &amp; Governance Consultant | Legal AI Systems Builder</p>
+        </div>
+      </div>
       <p class="hero-lead">An AI draft can get the names and dates right while quietly turning an unsure witness into a certain one, relying on a report that was replaced, or making two conflicting records sound as if they agree. I build review workflows that catch those changes before a lawyer or business leader acts on them.</p>
       <aside class="executive-translation" aria-labelledby="executive-translation-title">
         <h2 class="eyebrow" id="executive-translation-title">30-Second Executive Translation</h2>
